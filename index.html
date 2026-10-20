@@ -84,7 +84,7 @@ header.scrolled{
 .brand .mark{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--hivis);position:relative;flex:0 0 auto}
 .brand .mark::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--hivis)}
 .nav-links{display:flex;gap:1.7rem;align-items:center}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--mist);text-transform:uppercase;transition:color .2s}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--mist);text-transform:uppercase;transition:color .2s;white-space:nowrap}
 .nav-links a:hover{color:var(--ice)}
 .nav-links .btn{padding:.55em 1.1em;font-size:.85rem}
 .menu-btn{display:none;background:none;border:1px solid var(--hairline);border-radius:3px;color:var(--ice);padding:.5em .7em;cursor:pointer;font-family:'JetBrains Mono';font-size:.8rem}
@@ -333,9 +333,35 @@ footer{border-top:1px solid var(--hairline-soft);padding:38px 0;background:var(-
 .feat.pq::before{background:var(--gold)}
 .feat.pq:hover{border-color:var(--gold)}
 .feat.pq .ix{color:var(--gold)}
+
+/* próximamente · IA local */
+.ai-block{background:radial-gradient(900px 420px at 80% 0%,rgba(118,185,0,.06),transparent 60%),var(--graphite)}
+.ai-block .eyebrow{color:#9BD13A}.ai-block .eyebrow::before{background:rgba(155,209,58,.4)}
+.ai-block .lead b{color:var(--ice);font-weight:500}
+.ai-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:start}
+.ai-grid>*{min-width:0}
+.ai-shot{position:relative;border:1px solid var(--hairline);border-radius:6px;overflow:hidden;background:#05070b;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.ai-shot img{width:100%;height:auto;display:block}
+.ai-shot figcaption{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.8em;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);background:rgba(11,14,19,.8);backdrop-filter:blur(6px);padding:.55em .9em;border-bottom-right-radius:4px}
+.soon{color:#0B0E13;background:#9BD13A;font-weight:700;padding:.25em .6em;border-radius:2px}
+.ai-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline-soft);border:1px solid var(--hairline-soft);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.ai-kpis div{background:var(--steel);padding:16px 14px}
+.ai-kpis b{display:block;font-family:'Barlow Semi Condensed';font-weight:800;font-size:1.7rem;line-height:1;color:var(--ice)}
+.ai-kpis span{display:block;margin-top:.4rem;font-family:'JetBrains Mono';font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ai-list{list-style:none;display:grid;gap:1px;background:var(--hairline-soft);border:1px solid var(--hairline-soft);border-radius:6px;overflow:hidden}
+.ai-list li{background:var(--graphite-2);padding:16px 18px 18px}
+.ai-list .ix{font-family:'JetBrains Mono';font-size:.64rem;color:#9BD13A;letter-spacing:.1em}
+.ai-list b{display:block;font-family:'Barlow Semi Condensed';font-weight:700;text-transform:uppercase;font-size:1.08rem;line-height:1.1;margin:.4rem 0 .3rem}
+.ai-list span{display:block;font-size:.88rem;color:var(--mist);font-weight:300;line-height:1.5}
+.ai-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px}
+.ai-note{font-family:'JetBrains Mono';font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ai-note b{color:var(--gold);font-weight:500}
+@media(max-width:980px){.ai-grid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:620px){.ai-kpis b{font-size:1.35rem}.ai-cta .btn{width:100%;justify-content:center}}
 @media(max-width:980px){.feat{grid-template-columns:120px 1fr}.feat img{width:120px;height:150px}.feat .btn{grid-column:1/-1;justify-content:center}}
 @media(max-width:620px){.feat{grid-template-columns:1fr;padding:18px}.feat img{width:100%;height:220px}}
-@media(max-width:1100px) and (min-width:621px){.nav-links{gap:1.1rem}.nav-links a{font-size:.72rem}}
+@media(max-width:1180px){.nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1rem;background:rgba(11,14,19,.97);backdrop-filter:blur(14px);padding:22px 32px;border-bottom:1px solid var(--hairline)}.menu-btn{display:block}}
+@media(max-width:1440px) and (min-width:1181px){.nav-links{gap:1.25rem}.nav-links a{font-size:.74rem}}
 
 /* red extel */
 .supply.rx::before{background:var(--rx)}
@@ -647,6 +673,40 @@ footer{border-top:1px solid var(--hairline-soft);padding:38px 0;background:var(-
       <div><div class="k">// 01</div><h4>Un solo responsable</h4><p>Del cable al software: la misma organización diseña la red, la instala y opera lo que corre encima.</p></div>
       <div><div class="k">// 02</div><h4>Sistemas que se operan solos</h4><p>Procesos automatizados que reducen trabajo manual y dependencia de personas clave.</p></div>
       <div><div class="k">// 03</div><h4>Fallas detectadas antes</h4><p>Enlaces y equipos monitoreados para actuar antes de que el problema llegue a la operación.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMAMENTE · IA LOCAL -->
+<section class="block ai-block" id="ia-local">
+  <div class="wrap">
+    <div class="block-head rv">
+      <span class="eyebrow">Próximamente · IA en sitio</span>
+      <h2 class="disp section-h">Agentes de IA en su propia red, no en la nube de otro.</h2>
+      <p class="lead">Muy pronto en RISEE: <b>ASUS Ascent GX10</b>, la computadora compacta para agentes de IA sobre la plataforma <b>NVIDIA DGX Spark</b>. Inferencia privada dentro de su empresa: sus datos no salen del edificio.</p>
+    </div>
+    <div class="ai-grid rv">
+      <figure class="ai-shot">
+        <img src="img/asus-ascent-gx10.jpg" alt="ASUS Ascent GX10, computadora compacta para IA con NVIDIA GB10 Grace Blackwell" width="930" height="516" loading="lazy">
+        <figcaption><span class="soon">Próximamente</span>ASUS Ascent GX10 · 64 GB y 128 GB</figcaption>
+      </figure>
+      <div class="ai-specs">
+        <div class="ai-kpis">
+          <div><b>1 PFLOP</b><span>Rendimiento de IA</span></div>
+          <div><b>128 GB</b><span>Memoria unificada</span></div>
+          <div><b>200B</b><span>Parámetros por equipo</span></div>
+        </div>
+        <ul class="ai-list">
+          <li><div class="ix">// CHIP</div><b>NVIDIA GB10 Grace Blackwell</b><span>Hasta 1 PFLOP de IA con 64 o 128 GB de memoria coherente unificada. La versión de 128 GB corre inferencia de modelos de hasta 200B parámetros.</span></li>
+          <li><div class="ix">// CLUSTER</div><b>Escala por red 200GbE</b><span>ConnectX-7 de 200GbE: dos equipos de 64 GB suman 128 GB, y hasta cuatro de 128 GB llegan a 512 GB y 4 petaflops.</span></li>
+          <li><div class="ix">// SEC</div><b>Autonomía gobernada</b><span>Contenedores seguros y sandboxes para agentes, inferencia privada en el equipo y control de acceso para agentes de larga duración.</span></li>
+          <li><div class="ix">// EDGE</div><b>Para oficina, laboratorio o sitio</b><span>Diseño térmico para operar 24/7 en espacios reducidos, incluso en entornos de borde.</span></li>
+        </ul>
+        <div class="ai-cta">
+          <a class="btn btn-primary" href="https://wa.me/50255541758?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20ASUS%20Ascent%20GX10%20(NVIDIA%20DGX%20Spark)." target="_blank" rel="noopener">Quiero apartar uno →</a>
+          <span class="ai-note">Instalación, red y puesta en marcha por RISEE · <b>Powered by Starcloud</b></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
